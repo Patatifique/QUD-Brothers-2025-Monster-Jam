@@ -7,6 +7,8 @@ namespace XRL.World.Parts
     [Serializable]
     public class Brothers_ZombieNameBuilder : IPart
     {
+        private static string Get(System.Collections.Generic.IDictionary<string, string> map, string key) => map.TryGetValue(key, out var value) ? value : null;
+
         public static string GetSpecies(GameObject obj)
         {
             if (obj == null)
@@ -29,11 +31,11 @@ namespace XRL.World.Parts
 
             // regular species logic
             string species = tags.GetValue<string, string>("SpeciesOverride")
-                             ?? props.GetValue<string, string>("SpeciesOverride")
+                             ?? Get(props, "SpeciesOverride")
                              ?? tags.GetValue<string, string>("Species")
-                             ?? props.GetValue<string, string>("Species")
+                             ?? Get(props, "Species")
                              ?? tags.GetValue<string, string>("Class")
-                             ?? props.GetValue<string, string>("Class");
+                             ?? Get(props, "Class");
 
             return species; // Can be null
         }
@@ -74,7 +76,7 @@ namespace XRL.World.Parts
                         tags = blueprintVar.Tags;
                     }
                 }
-                string newSpecies = tags.GetValue<string, string>("Class") ?? obj.Property.GetValue<string, string>("Class");
+                string newSpecies = tags.GetValue<string, string>("Class") ?? Get(obj.Property, "Class");
                 if (!string.IsNullOrEmpty(newSpecies))
                 {
                     newSpecies = Capitalize(newSpecies);
